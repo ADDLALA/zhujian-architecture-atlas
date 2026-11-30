@@ -1,0 +1,23 @@
+.photo-gallery [hidden],.photo-lightbox [hidden]{display:none!important}
+.photo-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.photo-heading h3{margin:0}.photo-heading>span{color:var(--muted);font-size:0.75rem;white-space:nowrap}
+.photo-figure{margin:0}.photo-main{display:block;position:relative;width:100%;padding:0;overflow:hidden;border:1px solid #dce1d0;border-radius:6px;background:#e7ecdf;min-height:155px;color:var(--ink)}
+.photo-main>img{width:100%;height:205px;object-fit:contain;display:block;transition:filter .2s}
+.photo-main:hover>img{filter:brightness(1.04)}.photo-enlarge{position:absolute;right:9px;bottom:9px;background:#243e35df;color:#fffdf2;font-size:0.75rem;padding:5px 8px;border-radius:3px;letter-spacing:.4px;pointer-events:none}
+.photo-view{display:block;font:1.0625rem/1.6 var(--serif);font-weight:400;margin:12px 0 5px}
+.photo-caption{font-size:0.875rem;line-height:1.9;margin:0 0 10px;color:#657460}
+.photo-credit{font-size:0.75rem;line-height:1.9;color:#7d8874;overflow-wrap:anywhere}.photo-credit a{color:#536f62;text-decoration:underline;text-decoration-color:#b9c6ad;text-underline-offset:3px}
+.photo-credit a:hover{color:var(--accent)}.photo-attribution{margin-top:8px;font-size:0.75rem;line-height:1.9;color:#85907d;overflow-wrap:anywhere}.photo-attribution summary{cursor:pointer}.photo-attribution p{margin:7px 0}.photo-attribution>a{color:#637f6c}
+.photo-thumbnails{display:flex;gap:9px;margin-top:14px}.photo-thumbnails button{width:calc((100% - 9px)/2);padding:4px;text-align:left;border:1px solid #dce1d0;border-radius:5px;min-width:0;background:#f2f3e9}
+.photo-thumbnails button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:#f2e9db}.photo-thumbnails img{width:100%;height:65px;object-fit:contain;display:block;background:#e4e9db}.photo-thumbnails span{display:block;font-size:0.75rem;line-height:1.6;padding:6px 3px 2px;color:#6c7b65}
+.photo-empty{padding:0 0 15px;border-bottom:1px solid var(--line)}.photo-empty p{font-size:0.8125rem;color:#8a9480;line-height:1.9}.photo-error{display:block;padding:26px 18px;font-size:0.875rem;line-height:1.9}
+dialog.photo-lightbox{width:min(1180px,calc(100% - 48px));max-width:1180px;max-height:94dvh;overflow:auto;background:#f8f6ed}
+.photo-lightbox::backdrop{background:#102a24df;backdrop-filter:none}.photo-lightbox-header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;gap:18px;border-bottom:1px solid #dce1d0}
+.photo-lightbox-header h2{font:1.4375rem/1.5 var(--serif);font-weight:400;margin:0}.photo-lightbox-header p{font-size:0.875rem;margin:3px 0 0;color:#7a8871}.photo-lightbox-close{width:36px;height:36px;border-radius:50%;border:1px solid #d4ddca;flex-shrink:0;font-size:1.5625rem}
+.photo-lightbox-stage{position:relative;display:grid;place-items:center;min-height:200px;background:#e3e8dc;touch-action:pan-y pinch-zoom}
+.photo-lightbox-stage>img{display:block;width:100%;height:min(62dvh,680px);object-fit:contain}
+.photo-lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:46px;border:1px solid #ffffff80;border-radius:5px;background:#f9f7edeb;color:#375a4c;font-size:1.75rem;box-shadow:0 3px 16px #203e3420}
+.photo-lightbox-nav.previous{left:12px}.photo-lightbox-nav.next{right:12px}.photo-lightbox-nav:hover{background:#fffdf4}.photo-lightbox-count{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#243e35d9;color:#fffdf2;border:1px solid #ffffff40;border-radius:20px;padding:4px 12px;font-size:0.875rem}
+.photo-lightbox-caption{padding:17px 24px 22px;font-size:1.0rem;line-height:1.9}.photo-lightbox-caption>p{margin:0 0 9px;color:#596d5b}.photo-lightbox-caption .photo-credit{font-size:0.8125rem}
+@media(min-width:1600px){.photo-main>img{height:225px}}
+@media(max-width:760px){.photo-main>img{height:225px}.photo-caption{font-size:1.0rem}.photo-credit,.photo-attribution{font-size:0.8125rem}dialog.photo-lightbox{width:calc(100% - 16px);max-height:96dvh;border-radius:8px}.photo-lightbox-header{padding:14px 16px;gap:12px}.photo-lightbox-header h2{font-size:1.3125rem}.photo-lightbox-stage>img{height:51dvh;min-height:190px}.photo-lightbox-caption{padding:14px 16px 18px}.photo-lightbox-nav{width:34px;height:40px}.photo-lightbox-nav.previous{left:6px}.photo-lightbox-nav.next{right:6px}.photo-lightbox-caption .photo-credit{font-size:0.8125rem}}

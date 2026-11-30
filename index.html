@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3eb">
+  <meta name="description" content="沿著時代與地域，探索中國建築、地方營造與有史料依據的關係。95筆研究案例的互動3D群島。">
+  <title>築見｜中國建築史動態群島</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./photos.css">
+  <link rel="stylesheet" href="./reading.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="築見首頁"><span class="seal" aria-hidden="true">築<br>見</span><span class="brand-word">築見<span>中國建築史動態群島</span></span></a>
+    <nav aria-label="主要導覽"><button class="nav-link active" id="nav-world">群島漫遊</button><button class="nav-link" id="nav-index" aria-label="建築索引"><span class="nav-full">建築索引</span><span class="nav-short">索引</span> <span class="nav-count">95</span></button><button class="nav-link" id="nav-about" aria-label="關於圖譜"><span class="nav-full">關於圖譜</span><span class="nav-short">關於</span></button></nav>
+    <div class="header-actions"><button class="reading-size" id="reading-size" aria-pressed="false" title="切換閱讀字級">字級 A+</button><button class="quiet-button guide-button" id="start-tour" aria-label="故事導覽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7z"/></svg>故事導覽<span class="button-arrow">↗</span></button></div>
+  </header>
+
+  <div class="workspace">
+    <aside class="explorer" id="explorer" aria-label="探索與篩選">
+      <div class="sidebar-intro"><span class="eyebrow">AN ATLAS OF TIME & PLACE</span><h1>一島一境，<br>築見千年。</h1><p>循著時代與地方，走進建築的故事。</p></div>
+      <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="搜尋建築、地方、營造特徵" autocomplete="off" aria-label="搜尋建築、地方、營造特徵"><kbd>/</kbd></label>
+      <div class="filters">
+        <div class="field"><label for="period-filter">時代 <span>DYNASTY</span></label><select id="period-filter"><option value="all">全部時代</option></select></div>
+        <div class="field"><label for="region-filter">地方 <span>REGION</span></label><select id="region-filter"><option value="all">全部地域</option></select></div>
+        <div class="field"><label for="type-filter">建築類型 <span>TYPOLOGY</span></label><select id="type-filter"><option value="all">全部類型</option></select></div>
+      </div>
+      <div class="result-heading"><span id="result-title">從這裡開始</span><span id="result-count">95 筆案例</span><button id="clear-filters" hidden>清除</button></div>
+      <div class="case-list" id="case-list" aria-label="建築探索清單"></div>
+      <div class="sidebar-footer"><span class="status-dot"></span>有來源的探索，保留未解的歷史。<button id="research-info" aria-label="查看資料研究狀態">↗</button></div>
+    </aside>
+
+    <main class="world" id="world" aria-label="互動建築群島">
+      <div id="scene" aria-label="可旋轉縮放的3D建築群島"></div>
+      <div id="labels" class="world-labels"></div>
+      <div class="world-topline">
+        <div class="layout-switch" role="group" aria-label="群島編排"><button data-layout="history" class="active" aria-pressed="true">歷史群島</button><button data-layout="region" aria-pressed="false">地域群島</button></div>
+        <div class="view-controls"><button id="view-home" title="回到全景" aria-label="回到全景">⌂</button><button id="view-top" title="鳥瞰" aria-label="切換鳥瞰">⊞</button><button id="view-rotate" title="自動環繞" aria-label="切換自動環繞" aria-pressed="false">⟳</button><span></span><button id="view-labels" class="text-control" title="顯示或隱藏近景建築名牌" aria-label="切換建築名牌" aria-pressed="false">字 <small>名牌</small></button><button id="view-pan" class="text-control" title="切換滑鼠模式：預設左鍵平移、右鍵旋轉" aria-label="切換滑鼠平移模式" aria-pressed="true">↔ <small>平移</small></button><button id="scene-motion" class="text-control" title="暫停或播放人物、車輛、船隻與海面細波" aria-label="暫停場景動畫" aria-pressed="true">Ⅱ <small>動態</small></button><span></span><button id="help-button" title="操作說明" aria-label="操作說明">?</button></div>
+      </div>
+      <div class="world-caption"><span class="tiny-rule"></span><p id="world-caption">依序號由早至晚，循時代閱讀。</p><span id="island-count">正在鋪展建築群島</span><div class="history-jump" id="history-jump-wrap"><label for="history-jump">時代導覽</label><select id="history-jump" aria-label="選擇時代並定位島嶼"><option value="">選擇時代，定位島嶼</option></select><button id="era-guide" type="button" aria-label="查看時代建築特點">時代特點 ↗</button></div></div>
+      <div class="scene-note"><span>示意群島 · 非地理位置</span><span class="mouse-note">拖曳旋轉 · 滾輪縮放 · 右鍵平移</span></div>
+      <div class="day-control"><button id="day-toggle" aria-label="切換日夜" title="切換日夜">☀</button><label><span>晨昏</span><input id="day-range" type="range" min="0" max="100" value="28" aria-label="日夜光線"></label><span id="day-label">日光</span></div>
+      <div class="compass" aria-hidden="true"><span>北</span><svg viewBox="0 0 50 50"><path d="m25 5 6 20-6 20-6-20z"/><path d="M5 25h40M25 5v40"/></svg></div>
+      <div id="hover-tooltip" class="hover-tooltip" hidden></div>
+      <div id="loading" class="loading"><span class="loading-symbol">築</span><h2>正在鋪展山河</h2><p>組合島嶼、建築與歷史的連線</p></div>
+      <div id="fallback" class="fallback" hidden><h2>以清單繼續探索</h2><p>此瀏覽器無法開啟3D場景。所有建築、年代、來源及關係仍可由左側清單閱讀。</p><button class="primary-button" id="fallback-index">開啟建築索引</button></div>
+
+      <section class="relations-control" aria-label="關係線設定">
+        <button class="relations-heading" id="relations-expand" aria-expanded="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="7" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="16" cy="19" r="2.5"/><path d="m7 7 9-2M7 9l7 8m4-10-1 9"/></svg>循線看關係</span><span id="relation-total">34</span><span class="fold-icon">−</span></button>
+        <div id="relations-body"><label><input type="checkbox" id="show-lines" checked><span class="switch-track"></span>顯示關係線</label><div class="relation-legend"><button data-relation="all" class="active"><i class="all-dot"></i>全部</button><button data-relation="history"><i class="history-dot"></i>傳播與角色</button><button data-relation="comparison"><i class="comparison-dot"></i>教學比較</button><button data-relation="context"><i class="context-dot"></i>共同脈絡</button></div><p>點選建築或連線，查看關係依據。</p></div>
+      </section>
+
+      <section class="tour-card" id="tour-card" aria-label="故事導覽" hidden>
+        <div class="tour-kicker"><span id="tour-progress" role="status" aria-live="polite"></span><button id="tour-exit" aria-label="離開導覽">×</button></div>
+        <progress class="tour-meter" id="tour-meter" value="1" max="32" aria-label="導覽進度"></progress>
+        <details class="tour-jump" id="tour-jump"><summary>章節、站點與年代 ▾</summary><label>跳到一站<select id="tour-stops" aria-label="選擇導覽站點"></select></label><p class="tour-date" id="tour-date"></p></details>
+        <div class="tour-chapter" id="tour-chapter"></div><h2 id="tour-title"></h2><p class="tour-case" id="tour-case"></p>
+        <p id="tour-text"></p><div class="tour-observation"><b>這一站，試著觀察</b><p id="tour-look"></p></div>
+        <p class="tour-question" id="tour-question"></p><div class="tour-reading"><button id="tour-read">查看案例、照片與史料 ↗</button><button id="tour-sources">本站來源 ↗</button></div>
+        <div class="tour-actions"><button id="tour-prev">← 上一站</button><button id="tour-next">下一站 →</button></div>
+      </section>
+
+      <aside class="detail-panel" id="detail-panel" aria-label="建築資料卡" hidden><button class="panel-close" id="close-detail" aria-label="關閉建築資料卡">×</button><div id="detail-content"></div></aside>
+      <button class="mobile-explore" id="mobile-explore">☷ 篩選與建築清單 <span id="mobile-count">95</span></button>
+    </main>
+  </div>
+
+  <footer class="timeline" aria-label="歷史時間軸">
+    <div class="timeline-date"><span class="eyebrow">時代的洋流</span><strong id="year-display">全時代</strong><span id="year-subtitle">史前至近現代</span></div>
+    <div class="timeline-main"><div class="timeline-top"><div class="era-shortcuts" id="era-shortcuts"></div><span class="timeline-count" id="timeline-count">95 筆研究案例</span></div><div class="range-wrap"><div class="timeline-marks" id="timeline-marks"></div><input id="year-range" type="range" min="0" max="1000" value="1000" aria-label="歷史年份"><div class="timeline-ticks"><span>前5000</span><span>前221</span><span>唐</span><span>宋遼金</span><span>明</span><span>清</span><span>當代</span></div></div></div>
+    <button class="speed-button" id="timeline-speed" aria-label="播放速度 1 倍，點擊切換" title="播放速度：1 倍；點擊切換（+／−）">1×</button>
+    <button class="play-button" id="timeline-play" aria-label="播放歷史時間軸"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></svg></button>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-header"><div><span class="eyebrow" id="modal-eyebrow">築見 RESEARCH ATLAS</span><h2 id="modal-title"></h2></div><button id="modal-close" aria-label="關閉視窗">×</button></div><div id="modal-body"></div></dialog>
+  <dialog id="photo-lightbox" class="photo-lightbox" aria-labelledby="photo-lightbox-title"><div class="photo-lightbox-header"><div><h2 id="photo-lightbox-title"></h2><p data-lightbox-view></p></div><button class="photo-lightbox-close" data-lightbox-close aria-label="關閉照片檢視">×</button></div><div class="photo-lightbox-stage" aria-label="現場照片，可左右滑動切換"><img data-lightbox-image alt="" decoding="async"><p class="photo-error" data-lightbox-error hidden>照片暫時無法顯示，可由下方來源查看。</p><button class="photo-lightbox-nav previous" data-photo-step="-1" aria-label="上一張照片">‹</button><button class="photo-lightbox-nav next" data-photo-step="1" aria-label="下一張照片">›</button><span class="photo-lightbox-count" data-lightbox-count></span></div><div class="photo-lightbox-caption" data-lightbox-caption aria-live="polite"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
